@@ -15,3 +15,6 @@
   - If it recurs: try `sudo modprobe -r mt7921e && sudo modprobe mt7921e` before rebooting, then read NetworkManager's INFO logs
   - If ASPM fixes it, test turning `wifi.powersave` back on (`modules/nixos/network.nix`)
   - Once settled, remove `networking.networkmanager.logLevel = "INFO"`
+- [ ] Tear down a worktree's Docker stack before removing it: `supabase stop --no-backup`, `docker compose down -v`
+  - The weekly `docker-prune` leaves named and anonymous volumes alone, so deleted worktrees leave theirs behind
+  - Orphaned now: brave-heron, cosy-walrus, daring-yak, gentle-yak, quiet-yak, rapid-zebra, witty-panda
