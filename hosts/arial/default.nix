@@ -50,6 +50,9 @@
 
     WindowManager.EnableTiledWindowMargins = false;
 
+    # Already macOS's default, but OmniWM requires it. Takes effect after logging out.
+    spaces.spans-displays = false;
+
     finder = {
       AppleShowAllExtensions = true;
       AppleShowAllFiles = true;
@@ -78,18 +81,20 @@
 
     # No named nix-darwin option; this is Passwords' "Delete After Use" for codes.
     CustomUserPreferences."com.apple.onetimepasscodes".DeleteVerificationCodes = false;
+    # Finder's "Open folders in tabs instead of new windows"; also no named option.
+    CustomUserPreferences."com.apple.finder".FinderSpawnTab = false;
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  # niri's Mod+T/Q/E on right ⌘, so left ⌘ keeps every app's own shortcuts.
+  # niri's Mod+T/E: a new kitty or Finder window on every press. OmniWM
+  # (home/dion/arial.nix) has the other binds, but can only focus a running app.
   # kitty's full path: skhd's launchd PATH has a literal $USER, so it can't find it.
   services.skhd = {
     enable = true;
     skhdConfig = ''
-      rcmd - t : ${config.home-manager.users.dion.programs.kitty.package}/bin/kitty --single-instance --directory ~
-      rcmd - q : skhd -k "cmd - w"
-      rcmd - e : open ~
+      alt - t : ${config.home-manager.users.dion.programs.kitty.package}/bin/kitty --single-instance --directory ~
+      alt - e : /usr/bin/osascript -e 'tell application "Finder"' -e 'make new Finder window to home' -e 'activate' -e 'end tell'
     '';
   };
 
