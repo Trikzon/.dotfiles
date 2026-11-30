@@ -1,43 +1,48 @@
 # AGENTS.md
 
-NixOS flake and Home Manager config for Dion's machines. The owner is learning
+NixOS, nix-darwin, and Home Manager config for Dion's machines. The owner is learning
 NixOS: the goal is a clean, understandable config, not just a working one.
 
 ## Layout
 
 - `flake.nix`: inputs (`nixpkgs` nixos-26.05, `nixpkgs-unstable`, `home-manager`
-  release-26.05) and one `nixosConfigurations.<host>` per machine.
-- Hosts: `explorer` (x86_64 desktop) and `arial` (M1 MacBook Air, Asahi kernel
-  and boot chain from the `nixos-apple-silicon` input).
+  release-26.05, `nix-darwin` 26.05 on `nixpkgs-darwin`) and one
+  `nixosConfigurations.<host>` or `darwinConfigurations.<host>` per machine.
+- Hosts: `explorer` (NixOS desktop, x86_64) and `arial` (MacBook Air on macOS,
+  managed by nix-darwin).
 - `hosts/<host>/`: what makes a machine unique (disks, LUKS, GPU, `stateVersion`).
   `hardware-configuration.nix` is generated; don't edit it by hand.
-- `modules/nixos/`: system settings any machine could share, one file per topic.
-- `users/<name>.nix`: accounts; links to `home/<name>`.
+- `modules/nixos/`: NixOS settings any Linux machine could share, one file per topic.
+- `modules/shared/`: settings that work in both NixOS and nix-darwin.
+- `users/<name>.nix`: NixOS accounts; links to `home/<name>`. On arial the
+  account belongs to macOS, so its host links the home config itself.
 - `home/<name>/`: Home Manager config for that user. `default.nix` applies on
-  every machine; a host adds machine-only parts with
+  every machine (keep it cross-platform); a host adds machine-only parts with
   `home-manager.users.<name>.imports` (e.g. `home/dion/explorer.nix`).
 - `home/shared/`: Home Manager modules shared between users.
-- Packages from unstable: `pkgs.unstable.<name>` (overlay in `modules/nixos/nix.nix`).
-- Unfree packages: add the name to `allowUnfreePredicate` in `modules/nixos/nix.nix`.
+- Packages from unstable: `pkgs.unstable.<name>` (overlay in `modules/shared/nix.nix`).
+- Unfree packages: add the name to `allowUnfreePredicate` in `modules/shared/nix.nix`.
 
 ## Commands
 
 - Format: `nix fmt`
-- Evaluate: `nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel`
-- Build without applying: `nixos-rebuild build --flake .#<host>` (delete `./result` after);
-  arial can't be built on explorer (aarch64, no binary cache for its kernel)
+- Evaluate explorer: `nix eval --raw .#nixosConfigurations.explorer.config.system.build.toplevel`
+- Evaluate arial: `nix eval --raw .#darwinConfigurations.arial.system.drvPath`
+  (works from explorer; building it needs a Mac)
+- Build without applying: `nixos-rebuild build --flake .#explorer` (delete `./result` after)
 - Compare builds: `nix store diff-closures /run/current-system <new-path>`
-- Apply: `nixos-rebuild switch --sudo` (the owner runs this, not the agent)
+- Apply: `nixos-rebuild switch --sudo` on explorer, `sudo darwin-rebuild switch
+  --flake ~/.dotfiles` on arial (the owner runs these, not the agent)
 
 New files must be `git add`ed before evaluating; flakes only see tracked files.
 
 ## Project dev environments
 
 Default toolchains (Node, gcc, make, Go, Rust) are installed system-wide by
-`modules/nixos/dev-tools.nix`. Each project still gets a flake dev shell,
-loaded by direnv (`programs.direnv` with `nix-direnv` in
-`home/dion/default.nix`), which pins project-specific versions (pnpm, Prisma,
-...) and takes precedence on PATH inside the project.
+`modules/shared/dev-tools.nix` (on macOS, the C compiler is Apple's clang).
+Each project still gets a flake dev shell, loaded by direnv (`programs.direnv`
+with `nix-direnv` in `home/shared/dev.nix`), which pins project-specific
+versions (pnpm, Prisma, ...) and takes precedence on PATH inside the project.
 
 - Projects are cloned bare: `<project>/.bare`, a `.git` file containing
   `gitdir: ./.bare`, and one worktree directory per branch beside it.

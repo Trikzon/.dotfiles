@@ -25,7 +25,7 @@
       shiftwidth = 0;
     };
 
-    # Shares the clipboard with Wayland through wl-clipboard.
+    # Shares the system clipboard: wl-clipboard on Wayland, pbcopy on macOS.
     clipboard.register = "unnamedplus";
 
     # Installs every grammar from Nix (about 250 MiB), so no language needs

@@ -1,4 +1,4 @@
-# dion's home config on explorer only: the storage drive, games, and heavier apps.
+# dion's home config on explorer only: the niri desktop, storage drive, games, and apps.
 {
   config,
   lib,
@@ -8,8 +8,19 @@
 {
   imports = [
     ../shared/apps.nix
+    ../shared/desktop.nix
+    ../shared/librewolf.nix
     ./retroarch.nix
   ];
+
+  # Pre-approves every .envrc under the project, so new worktrees don't each
+  # need `direnv allow`.
+  programs.direnv.config.whitelist.prefix = [ "/home/dion/Projects/dashboard" ];
+
+  # Symlinked to the working tree instead of copied into the Nix store, so
+  # edits to config.kdl apply (niri live-reloads) without a rebuild.
+  xdg.configFile."niri/config.kdl".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/home/dion/niri/config.kdl";
 
   services.syncthing = {
     enable = true;
@@ -65,7 +76,19 @@
     tree
     unityhub
     uv
+    # Clipboard CLI (wl-copy/wl-paste) that terminal tools look for on Wayland.
+    wl-clipboard
     yq-go
+    # nixos-rebuild and sudo come from the system: sudo must be the setuid
+    # wrapper, not a store copy.
+    (writeShellApplication {
+      name = "nixos-upgrade";
+      runtimeInputs = [
+        git
+        nix
+      ];
+      text = builtins.readFile ./scripts/nixos-upgrade.sh;
+    })
   ];
 
   home.file = {

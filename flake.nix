@@ -1,5 +1,5 @@
 {
-  description = "Dion's NixOS config and dotfiles";
+  description = "Dion's NixOS and nix-darwin config and dotfiles";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -21,11 +21,13 @@
     # when it is forced onto another one.
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
 
-    # Asahi Linux kernel, boot chain, and firmware loading for arial. Its module
-    # builds with our nixpkgs anyway; `follows` only drops a second copy.
-    nixos-apple-silicon = {
-      url = "github:nix-community/nixos-apple-silicon";
-      inputs.nixpkgs.follows = "nixpkgs";
+    # For arial (macOS). nix-darwin's 26.05 branch is tested against this
+    # branch, which also has cached builds of macOS packages.
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
   };
 
@@ -34,6 +36,7 @@
       self,
       nixpkgs,
       home-manager,
+      nix-darwin,
       ...
     }:
     {
@@ -45,15 +48,15 @@
         ];
       };
 
-      nixosConfigurations.arial = nixpkgs.lib.nixosSystem {
+      darwinConfigurations.arial = nix-darwin.lib.darwinSystem {
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/arial
-          home-manager.nixosModules.home-manager
+          home-manager.darwinModules.home-manager
         ];
       };
 
-      formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
+      formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
       );
     };

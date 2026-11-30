@@ -1,4 +1,4 @@
-# Home Manager as a NixOS module, with settings shared by every user.
+# Home Manager as a NixOS or nix-darwin module, with settings shared by every user.
 { inputs, ... }: {
   home-manager = {
     useGlobalPkgs = true;

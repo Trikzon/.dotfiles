@@ -1,14 +1,5 @@
-# Session basics for every user with a niri session: terminal, files, theming.
+# Session basics for every user with a niri session: files, shell, theming.
 { lib, pkgs, ... }: {
-  programs.kitty = {
-    enable = true;
-    autoThemeFiles = {
-      light = "tokyo_night_day";
-      dark = "tokyo_night_night";
-      noPreference = "tokyo_night_night";
-    };
-  };
-
   home.packages = with pkgs; [
     # Base theme for Noctalia's GTK templates: Noctalia recolours it and
     # switches between its light and dark variants with the system theme.
