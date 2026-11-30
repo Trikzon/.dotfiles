@@ -53,6 +53,14 @@
     run chmod 644 "${config.xdg.configHome}/omniwm/settings.toml"
   '';
 
+  # ⌥Space opens Spotlight instead of ⌘Space. -dict-add changes only this shortcut;
+  # system.defaults would replace every shortcut set in System Settings.
+  home.activation.spotlightShortcut = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+      '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>524288</integer></array><key>type</key><string>standard</string></dict></dict>'
+    run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
+
   # ols needs odin, whose LLVM 18 doesn't build on macOS in nixpkgs 26.05. The
   # server stays configured, so an ols from a project's dev shell still starts.
   programs.nixvim.lsp.servers.ols.package = null;
