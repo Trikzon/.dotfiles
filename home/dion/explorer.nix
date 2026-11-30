@@ -25,7 +25,10 @@
   services.syncthing = {
     enable = true;
     settings = {
-      devices.Thor.id = "7255NBD-MNUGNGO-GERV4NE-NE26IRK-J26RUIS-HSU3J6X-YYIP545-3M4EAQO";
+      devices = {
+        Thor.id = "7255NBD-MNUGNGO-GERV4NE-NE26IRK-J26RUIS-HSU3J6X-YYIP545-3M4EAQO";
+        arial.id = "5D7QJVI-N5L2DCS-OKFDTVR-SCVXWXX-PA3VYDL-5ZWTUBE-3DXYUXJ-5ZLKAAX";
+      };
       # Real paths: ~/Documents is a symlink and Syncthing dislikes symlinked roots.
       folders = {
         "/mnt/storage/Documents/Emulation/Configs" = {
@@ -35,6 +38,11 @@
         "/mnt/storage/Documents/Emulation/Games" = {
           id = "emulation-games";
           devices = [ "Thor" ];
+        };
+        # The Obsidian vault.
+        "/mnt/storage/Documents/Notes" = {
+          id = "notes";
+          devices = [ "arial" ];
         };
       };
     };

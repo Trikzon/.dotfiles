@@ -10,4 +10,11 @@
   networking.firewall.enable = true;
   # Strict rpfilter drops replies from the VPN server once all traffic routes through the tunnel.
   networking.firewall.checkReversePath = "loose";
+
+  # Keys only (users/dion.nix): NixOS allows password logins by default.
+  services.openssh = {
+    enable = true;
+    settings.PasswordAuthentication = false;
+    settings.KbdInteractiveAuthentication = false;
+  };
 }

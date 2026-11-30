@@ -10,6 +10,7 @@
   programs.fastfetch.enable = true;
 
   home.packages = with pkgs; [
+    obsidian
     # Sets up the bare-clone-plus-worktrees layout described in AGENTS.md.
     (writeShellApplication {
       name = "clone-bare";

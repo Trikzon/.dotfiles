@@ -53,6 +53,16 @@
     run chmod 644 "${config.xdg.configHome}/omniwm/settings.toml"
   '';
 
+  # Syncs the Obsidian vault with explorer. Not in ~/Documents: macOS blocks
+  # background programs from it unless granted access by hand.
+  services.syncthing = {
+    enable = true;
+    settings.folders."${config.home.homeDirectory}/Notes" = {
+      id = "notes";
+      devices = [ ];
+    };
+  };
+
   # `brew` on PATH (Homebrew is set up in hosts/arial); what its installer
   # would otherwise append to ~/.zprofile by hand.
   programs.zsh.profileExtra = ''eval "$(/opt/homebrew/bin/brew shellenv)"'';

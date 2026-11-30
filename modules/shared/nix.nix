@@ -16,6 +16,7 @@
         "libretro-fbneo"
         "libretro-genesis-plus-gx"
         "libretro-snes9x"
+        "obsidian"
         "steam"
         "steam-unwrapped"
         "steam-run"
