@@ -53,13 +53,16 @@
     run chmod 644 "${config.xdg.configHome}/omniwm/settings.toml"
   '';
 
-  # Syncs the Obsidian vault with explorer. Not in ~/Documents: macOS blocks
-  # background programs from it unless granted access by hand.
+  # Syncs the Obsidian vault with explorer. macOS guards ~/Documents, so Syncthing
+  # may need access granted in System Settings > Privacy & Security.
   services.syncthing = {
     enable = true;
-    settings.folders."${config.home.homeDirectory}/Notes" = {
-      id = "notes";
-      devices = [ ];
+    settings = {
+      devices.explorer.id = "4GRUAE2-DWMHSHV-UC6KFBH-CI3OFYV-2SRL6JC-2Y4M5DY-ZGKI2H6-NI2F3QY";
+      folders."${config.home.homeDirectory}/Documents/Notes" = {
+        id = "notes";
+        devices = [ "explorer" ];
+      };
     };
   };
 

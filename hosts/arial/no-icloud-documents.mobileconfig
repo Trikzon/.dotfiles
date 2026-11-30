@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Keeps ~/Desktop and ~/Documents out of iCloud. nix-darwin can't install profiles:
+  `open` this file, then approve it in System Settings > General > Device Management.
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadIdentifier</key>
+  <string>arial.no-icloud-documents</string>
+  <key>PayloadUUID</key>
+  <string>3BE74B28-F76D-4FAF-BE29-C0BFD2BF4022</string>
+  <key>PayloadDisplayName</key>
+  <string>No iCloud Desktop &amp; Documents</string>
+  <key>PayloadScope</key>
+  <string>System</string>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.applicationaccess</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadIdentifier</key>
+      <string>arial.no-icloud-documents.restrictions</string>
+      <key>PayloadUUID</key>
+      <string>3CE959E2-08B8-4B3B-B795-B1DAD9C2F99C</string>
+      <key>allowCloudDesktopAndDocuments</key>
+      <false/>
+    </dict>
+  </array>
+</dict>
+</plist>

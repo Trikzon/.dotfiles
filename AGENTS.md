@@ -38,6 +38,8 @@ NixOS: the goal is a clean, understandable config, not just a working one.
     link (`sudo ln -s ~/.dotfiles /etc/nix-darwin`) or pass `--flake ~/.dotfiles`.
   - arial's activation needs Homebrew, also installed by hand (brew.sh); nix-darwin
     then installs the casks and App Store apps listed in `homebrew`.
+  - arial's `hosts/arial/no-icloud-documents.mobileconfig` is also installed by
+    hand (`open` it, then approve in System Settings > General > Device Management).
 
 New files must be `git add`ed before evaluating; flakes only see tracked files.
 

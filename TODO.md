@@ -19,6 +19,3 @@
 - [ ] Tear down a worktree's Docker stack before removing it: `supabase stop --no-backup`, `docker compose down -v`
   - The weekly `docker-prune` leaves named and anonymous volumes alone, so deleted worktrees leave theirs behind
   - Orphaned now: brave-heron, cosy-walrus, daring-yak, gentle-yak, quiet-yak, rapid-zebra, witty-panda
-- [ ] Finish the Obsidian sync: add explorer as a Syncthing device on arial (`home/dion/arial.nix`)
-  - Switch explorer first (it brings SSH), then `ssh explorer syncthing --device-id`
-  - Add `devices.explorer.id` and put `"explorer"` in the notes folder's `devices`
