@@ -62,6 +62,7 @@
       folders."${config.home.homeDirectory}/Documents/Notes" = {
         id = "notes";
         devices = [ "explorer" ];
+        versioning.type = "staggered";
       };
     };
   };

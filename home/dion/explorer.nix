@@ -43,6 +43,7 @@
         "/mnt/storage/Documents/Notes" = {
           id = "notes";
           devices = [ "arial" ];
+          versioning.type = "staggered";
         };
       };
     };
