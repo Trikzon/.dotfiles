@@ -1,4 +1,4 @@
-{ ... }: {
+{ config, ... }: {
   imports = [
     ../../modules/shared/dev-tools.nix
     ../../modules/shared/home-manager.nix
@@ -66,6 +66,17 @@
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
+
+  # niri's Mod+T/Q/E on right ⌘, so left ⌘ keeps every app's own shortcuts.
+  # kitty's full path: skhd's launchd PATH has a literal $USER, so it can't find it.
+  services.skhd = {
+    enable = true;
+    skhdConfig = ''
+      rcmd - t : ${config.home-manager.users.dion.programs.kitty.package}/bin/kitty --single-instance --directory ~
+      rcmd - q : skhd -k "cmd - w"
+      rcmd - e : open ~
+    '';
+  };
 
   # nix-darwin's equivalent of system.stateVersion: the release this machine
   # started on. Never change it.
