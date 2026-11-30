@@ -1,5 +1,13 @@
 # TODO
 
+- [ ] Install NixOS on arial, following https://github.com/nix-community/nixos-apple-silicon/blob/main/docs/uefi-standalone.md
+  - In macOS: `curl https://alx.sh | sh`, shrink macOS by at least 20 GB, install "UEFI environment only" named NixOS
+  - `dd` the latest release ISO to a USB drive, boot it, partition exactly as the guide says (only the free space)
+  - First install the guide's minimal `/etc/nixos` config, plus NetworkManager and git; it reuses the installer's kernel
+  - After booting: clone `~/.dotfiles`, copy `/etc/nixos/hardware-configuration.nix` to `hosts/arial/`, `git add` it
+  - `sudo nixos-rebuild switch --flake ~/.dotfiles#arial`; this compiles the Asahi kernel (no binary cache), so expect a long first build
+  - Then check: Wi-Fi, sound, suspend on lid close, Noctalia's battery and brightness, the keyboard layout (guide mentions `hid_apple iso_layout=0`)
+
 - [ ] Add Windows to the systemd-boot menu (its ESP is on the Windows disk, UUID `8451-BA5A`)
   - Afterwards, optionally hide the menu: `boot.loader.timeout = 0;`
 - [ ] Encrypt the storage drive with LUKS

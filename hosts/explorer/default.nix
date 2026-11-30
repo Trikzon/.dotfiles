@@ -21,6 +21,9 @@
 
   networking.hostName = "explorer";
 
+  # Merged with the home config every machine gets (users/dion.nix).
+  home-manager.users.dion.imports = [ ../../home/dion/explorer.nix ];
+
   # Root is LVM-on-LUKS on the NVMe drive.
   boot.initrd.luks.devices.cryptroot = {
     device = "/dev/disk/by-uuid/91689ae9-892b-4e69-8907-a5d2e4d5eae5";
@@ -54,7 +57,11 @@
     options = [ "nofail" ];
   };
   users.groups.storage = { };
-  users.users.dion.extraGroups = [ "storage" ];
+  users.users.dion.extraGroups = [
+    "storage"
+    "docker"
+    "libvirtd"
+  ];
   users.users.work.extraGroups = [ "storage" ];
 
   # First NixOS release installed on this machine. Never change it; it is not

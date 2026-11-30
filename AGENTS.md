@@ -7,19 +7,25 @@ NixOS: the goal is a clean, understandable config, not just a working one.
 
 - `flake.nix`: inputs (`nixpkgs` nixos-26.05, `nixpkgs-unstable`, `home-manager`
   release-26.05) and one `nixosConfigurations.<host>` per machine.
+- Hosts: `explorer` (x86_64 desktop) and `arial` (M1 MacBook Air, Asahi kernel
+  and boot chain from the `nixos-apple-silicon` input).
 - `hosts/<host>/`: what makes a machine unique (disks, LUKS, GPU, `stateVersion`).
   `hardware-configuration.nix` is generated; don't edit it by hand.
 - `modules/nixos/`: system settings any machine could share, one file per topic.
 - `users/<name>.nix`: accounts; links to `home/<name>`.
-- `home/<name>/`: Home Manager config for that user.
+- `home/<name>/`: Home Manager config for that user. `default.nix` applies on
+  every machine; a host adds machine-only parts with
+  `home-manager.users.<name>.imports` (e.g. `home/dion/explorer.nix`).
+- `home/shared/`: Home Manager modules shared between users.
 - Packages from unstable: `pkgs.unstable.<name>` (overlay in `modules/nixos/nix.nix`).
 - Unfree packages: add the name to `allowUnfreePredicate` in `modules/nixos/nix.nix`.
 
 ## Commands
 
 - Format: `nix fmt`
-- Evaluate: `nix eval --raw .#nixosConfigurations.explorer.config.system.build.toplevel`
-- Build without applying: `nixos-rebuild build --flake .#explorer` (delete `./result` after)
+- Evaluate: `nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel`
+- Build without applying: `nixos-rebuild build --flake .#<host>` (delete `./result` after);
+  arial can't be built on explorer (aarch64, no binary cache for its kernel)
 - Compare builds: `nix store diff-closures /run/current-system <new-path>`
 - Apply: `nixos-rebuild switch --sudo` (the owner runs this, not the agent)
 

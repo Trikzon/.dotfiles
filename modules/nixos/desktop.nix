@@ -15,7 +15,7 @@
   services.printing.enable = true;
 
   # Noctalia's bluetooth and power-profile features talk to these. upower is
-  # left out: it only serves battery status, and this machine has no battery.
+  # left to laptop hosts: it only serves battery status.
   hardware.bluetooth.enable = true;
   services.power-profiles-daemon.enable = true;
 

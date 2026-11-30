@@ -1,5 +1,6 @@
 { ... }: {
   imports = [
+    ../shared/apps.nix
     ../shared/desktop.nix
     ../shared/dev.nix
     ../shared/git.nix
