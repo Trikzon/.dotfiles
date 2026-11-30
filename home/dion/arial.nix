@@ -10,6 +10,17 @@
     pinentry.package = pkgs.pinentry_mac;
   };
 
+  # Loads the SSH key's passphrase from the Keychain, so pushes work after a
+  # reboot. UseKeychain is Apple-only; explorer's OpenSSH would reject it.
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."*" = {
+      AddKeysToAgent = "yes";
+      UseKeychain = "yes";
+    };
+  };
+
   # ols needs odin, whose LLVM 18 doesn't build on macOS in nixpkgs 26.05. The
   # server stays configured, so an ols from a project's dev shell still starts.
   programs.nixvim.lsp.servers.ols.package = null;
