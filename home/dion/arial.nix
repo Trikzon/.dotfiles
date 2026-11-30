@@ -53,6 +53,10 @@
     run chmod 644 "${config.xdg.configHome}/omniwm/settings.toml"
   '';
 
+  # `brew` on PATH (Homebrew is set up in hosts/arial); what its installer
+  # would otherwise append to ~/.zprofile by hand.
+  programs.zsh.profileExtra = ''eval "$(/opt/homebrew/bin/brew shellenv)"'';
+
   # ⌥Space opens Spotlight instead of ⌘Space. -dict-add changes only this shortcut;
   # system.defaults would replace every shortcut set in System Settings.
   home.activation.spotlightShortcut = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

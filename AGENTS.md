@@ -36,6 +36,8 @@ NixOS: the goal is a clean, understandable config, not just a working one.
   - They find the flake through symlinks made by hand, not by Nix: `/etc/nixos`
     and `/etc/nix-darwin` point to `~/.dotfiles`. On a fresh install, make the
     link (`sudo ln -s ~/.dotfiles /etc/nix-darwin`) or pass `--flake ~/.dotfiles`.
+  - arial's activation needs Homebrew, also installed by hand (brew.sh); nix-darwin
+    then installs the casks and App Store apps listed in `homebrew`.
 
 New files must be `git add`ed before evaluating; flakes only see tracked files.
 

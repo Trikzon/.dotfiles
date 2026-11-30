@@ -15,6 +15,7 @@
   home-manager.users.dion.imports = [
     ../../home/dion
     ../../home/dion/arial.nix
+    ../../home/dion/orion.nix
   ];
 
   # Same as on NixOS, but nix-darwin's default schedule is already weekly.
@@ -34,7 +35,7 @@
       show-recents = false;
       persistent-apps = [
         "/Users/dion/Applications/Home Manager Apps/kitty.app"
-        "/Applications/Safari.app"
+        "/Applications/Orion.app"
         "/System/Applications/System Settings.app"
       ];
       persistent-others = [
@@ -83,6 +84,19 @@
     CustomUserPreferences."com.apple.onetimepasscodes".DeleteVerificationCodes = false;
     # Finder's "Open folders in tabs instead of new windows"; also no named option.
     CustomUserPreferences."com.apple.finder".FinderSpawnTab = false;
+  };
+
+  # Homebrew itself is installed by hand (brew.sh); nix-darwin only runs `brew bundle`.
+  homebrew = {
+    enable = true;
+    # Removes casks and formulae that aren't listed here.
+    onActivation.cleanup = "uninstall";
+    # Updates itself; Homebrew leaves auto-updating casks alone.
+    casks = [ "orion" ];
+    # From the App Store, not a cask: Touch ID unlock only works in the App Store build.
+    masApps.Bitwarden = 1352778147;
+    # brew bundle installs mas for masApps, but cleanup would remove it unless listed.
+    brews = [ "mas" ];
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
