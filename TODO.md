@@ -7,7 +7,7 @@
   - Unlock at boot with a keyfile on the encrypted root
 - [ ] Upgrade to NixOS 26.11 once released (26.05 support ends around the end of December)
   - Read the release notes' incompatibilities, bump `nixos-26.05` and `release-26.05` in `flake.nix`
-  - Also bump arial's `nixpkgs-26.05-darwin` and `nix-darwin-26.05`, and check whether odin builds on macOS again (`home/dion/arial.nix`)
+  - Also bump arial's `nixpkgs-26.05-darwin` and `nix-darwin-26.05`, and check whether odin builds on macOS again (if so, drop the unstable ols override in `home/dion/arial.nix`)
   - If 26.11 has FreeChaF and PokeMini, take RetroArch from stable instead of unstable (`home/dion/retroarch.nix`)
 - [ ] Import the signing key into work's GPG keyring; until then, commits made as work fail to sign
   - As dion (work can't read /home/dion): `gpg --export-secret-keys F2EDF21F8BED59D5 | sudo -u work gpg --import`

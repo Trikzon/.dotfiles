@@ -79,7 +79,7 @@
     run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
   '';
 
-  # ols needs odin, whose LLVM 18 doesn't build on macOS in nixpkgs 26.05. The
-  # server stays configured, so an ols from a project's dev shell still starts.
-  programs.nixvim.lsp.servers.ols.package = null;
+  # ols needs odin, whose LLVM 18 doesn't build on macOS in nixpkgs 26.05;
+  # unstable's does.
+  programs.nixvim.lsp.servers.ols.package = pkgs.unstable.ols;
 }
