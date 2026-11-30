@@ -31,6 +31,21 @@
       tilesize = 37;
       magnification = true;
       largesize = 32;
+      show-recents = false;
+      persistent-apps = [
+        "/Users/dion/Applications/Home Manager Apps/kitty.app"
+        "/Applications/Safari.app"
+        "/System/Applications/System Settings.app"
+      ];
+      persistent-others = [
+        {
+          folder = {
+            path = "/Users/dion/Downloads";
+            arrangement = "date-added";
+            showas = "fan";
+          };
+        }
+      ];
     };
 
     WindowManager.EnableTiledWindowMargins = false;
