@@ -31,8 +31,11 @@ NixOS: the goal is a clean, understandable config, not just a working one.
   (works from explorer; building it needs a Mac)
 - Build without applying: `nixos-rebuild build --flake .#explorer` (delete `./result` after)
 - Compare builds: `nix store diff-closures /run/current-system <new-path>`
-- Apply: `nixos-rebuild switch --sudo` on explorer, `sudo darwin-rebuild switch
-  --flake ~/.dotfiles` on arial (the owner runs these, not the agent)
+- Apply: `nixos-rebuild switch --sudo` on explorer, `sudo darwin-rebuild switch`
+  on arial (the owner runs these, not the agent)
+  - They find the flake through symlinks made by hand, not by Nix: `/etc/nixos`
+    and `/etc/nix-darwin` point to `~/.dotfiles`. On a fresh install, make the
+    link (`sudo ln -s ~/.dotfiles /etc/nix-darwin`) or pass `--flake ~/.dotfiles`.
 
 New files must be `git add`ed before evaluating; flakes only see tracked files.
 
