@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
     ../../modules/nixos/base.nix
     ../../modules/nixos/boot.nix
+    ../../modules/nixos/dashboard.nix
     ../../modules/nixos/desktop.nix
     ../../modules/shared/dev-tools.nix
     ../../modules/nixos/docker.nix
