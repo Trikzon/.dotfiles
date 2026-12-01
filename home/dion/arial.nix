@@ -42,6 +42,21 @@
     };
   };
 
+  # Keeps Lan Mouse running without a terminal; the GUI reuses this daemon. Its
+  # binary needs its own Device Control and Input Monitoring grants, not kitty's.
+  launchd.agents.lan-mouse = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        (lib.getExe pkgs.unstable.lan-mouse)
+        "daemon"
+      ];
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/lan-mouse.log";
+    };
+  };
+
   # The schema is strict (every key required), so this is OmniWM's own full file
   # with niri's gaps, border and sizing edited in. A writable copy, not a link:
   # OmniWM rewrites it even when nothing changed, and errors on a read-only file.
