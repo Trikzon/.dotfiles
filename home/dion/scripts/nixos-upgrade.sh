@@ -10,6 +10,8 @@ fi
 trap 'rm -f result' EXIT
 
 nix flake update
+# arial shares flake.lock but can't be built here; evaluating catches option and eval errors.
+nix eval --raw .#darwinConfigurations.arial.system.drvPath >/dev/null
 nixos-rebuild build --flake ".#$(hostname)"
 nix store diff-closures /run/current-system ./result
 
