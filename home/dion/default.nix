@@ -10,6 +10,8 @@
   programs.fastfetch.enable = true;
 
   home.packages = with pkgs; [
+    # Unstable: 0.11 is the first release that encrypts traffic and requires pairing.
+    unstable.lan-mouse
     obsidian
     # Sets up the bare-clone-plus-worktrees layout described in AGENTS.md.
     (writeShellApplication {

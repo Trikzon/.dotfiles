@@ -49,6 +49,21 @@
     };
   };
 
+  # Receives arial's mouse and keyboard without the GUI open. Pairing and
+  # config.toml are left to the GUI, which writes authorized devices back to it.
+  systemd.user.services.lan-mouse = {
+    Unit = {
+      Description = "Lan Mouse";
+      After = [ "graphical-session.target" ];
+      BindsTo = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${lib.getExe pkgs.unstable.lan-mouse} daemon";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   home.packages = with pkgs; [
     chromium
     dnsutils
