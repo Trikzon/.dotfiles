@@ -29,7 +29,10 @@
 
   # OmniWM: niri-style scrolling tiling on macOS, with niri's binds on ⌥ as Mod (only in unstable).
   # ⌥T and ⌥E (new kitty/Finder window) are skhd's, in the host config.
-  home.packages = [ pkgs.unstable.omniwm ];
+  home.packages = [
+    pkgs.unstable.omniwm
+    pkgs.dashboard
+  ];
 
   # Runs the copy in Home Manager Apps, the one granted Accessibility. Restarts
   # it after a crash, but not after quitting it from its menu.
