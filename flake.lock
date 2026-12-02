@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796163954,
-        "narHash": "sha256-lJk54kPZrmFDm6XjlYqxayeVzeRBt3JaR1NwH8UVCew=",
+        "lastModified": 1796174811,
+        "narHash": "sha256-mUzg7Dok2DcQS61t8qhvSUCdGVvXYsjWebbwWpB91B4=",
         "ref": "main",
-        "rev": "10795510d3d3e9fd0dee02ef2c5111dc41b8f237",
-        "revCount": 1250,
+        "rev": "0aa136bd6a8eff65c4a33aca85a69fd8256957e2",
+        "revCount": 1262,
         "type": "git",
         "url": "ssh://git@github.com/Trikzon/dashboard"
       },
