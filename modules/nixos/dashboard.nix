@@ -11,6 +11,12 @@
     host = "0.0.0.0";
     openFirewall = true;
     publicUrl = "http://explorer:4040";
-    extraPackages = [ pkgs.unstable.claude-code ];
+    extraPackages = [
+      pkgs.unstable.claude-code
+      pkgs.openssh
+    ];
   };
+
+  # Git over SSH uses the desktop session's agent (gcr-ssh-agent), since the key has a passphrase.
+  systemd.services.dashboard-server.environment.SSH_AUTH_SOCK = "/run/user/1000/gcr/ssh";
 }
