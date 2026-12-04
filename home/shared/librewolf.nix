@@ -109,10 +109,11 @@ in
 
   # resistFingerprinting makes every site see a light theme and ignores
   # per-target overrides. The Preferences policy can't set it, hence this file.
+  # -JSDateTimeUTC lets sites see the real time zone instead of UTC.
   xdg.configFile."librewolf/librewolf/librewolf.overrides.cfg".text = ''
     defaultPref("privacy.resistFingerprinting", false);
     defaultPref("privacy.fingerprintingProtection", true);
-    defaultPref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme");
+    defaultPref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme,-JSDateTimeUTC");
   '';
 
   # Home Manager hardcodes ~/.librewolf for this file, which LibreWolf doesn't
