@@ -110,6 +110,10 @@ versions (pnpm, Prisma, ...) and takes precedence on PATH inside the project.
   world-readable.
 - Don't commit, push, or run `sudo` unless asked. Commits are GPG-signed and use
   `feat:`, `refactor:`, `chore:` prefixes.
+- Credit AI help with a trailer, never `Co-Authored-By:`, so the author stays
+  human: `Assisted-by: <tool>:<model>` (e.g. `Assisted-by: Claude Code:claude-opus-5-5`),
+  or `Generated-by:` when the AI wrote substantial chunks. No `Signed-off-by:`
+  (this repo doesn't use the DCO).
 
 ## Comments
 
