@@ -55,7 +55,18 @@
       '';
     })
     # Discord refuses to start when outdated, so take it from unstable.
-    unstable.discord
+    # Local copy of nixpkgs#596428 (1.0.171 can't find its modules); drop once nixos-unstable has it.
+    (unstable.discord.override {
+      unwrappedDiscord = unstable.discord.unwrappedDiscord.overrideAttrs (old: {
+        postInstall = (old.postInstall or "") + ''
+          for app in $out/opt/*/; do
+            ${lib.getExe pkgs.jq} --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+              "$app/resources/build_info.json" > build_info.json
+            install -m444 build_info.json "$app/resources/build_info.json"
+          done
+        '';
+      });
+    })
   ];
 
   # Nix can't apply Discord's self-updates, so stop it from asking for them.

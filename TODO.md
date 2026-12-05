@@ -22,3 +22,5 @@
 - [ ] Tear down a worktree's Docker stack before removing it: `supabase stop --no-backup`, `docker compose down -v`
   - The weekly `docker-prune` leaves named and anonymous volumes alone, so deleted worktrees leave theirs behind
   - Orphaned now: brave-heron, cosy-walrus, daring-yak, gentle-yak, quiet-yak, rapid-zebra, witty-panda
+- [ ] Drop the Discord override in `home/shared/apps.nix` once nixos-unstable includes nixpkgs PR #596428
+  - Check: `gh api repos/NixOS/nixpkgs/compare/7bdf9f80aae7d213a657a1ff4601c12a9c57a143...nixos-unstable --jq .status` says `ahead` or `identical`
