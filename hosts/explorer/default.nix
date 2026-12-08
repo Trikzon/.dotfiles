@@ -10,7 +10,6 @@
     ../../modules/nixos/greeter.nix
     ../../modules/nixos/hd60s.nix
     ../../modules/shared/home-manager.nix
-    ../../modules/nixos/lan-mouse.nix
     ../../modules/nixos/libvirt.nix
     ../../modules/nixos/network.nix
     ../../modules/nixos/nix-ld.nix

@@ -9,9 +9,6 @@
   - Read the release notes' incompatibilities, bump `nixos-26.05` and `release-26.05` in `flake.nix`
   - Also bump arial's `nixpkgs-26.05-darwin` and `nix-darwin-26.05`, and check whether odin builds on macOS again (if so, drop the unstable ols override in `home/dion/arial.nix`)
   - If 26.11 has FreeChaF and PokeMini, take RetroArch from stable instead of unstable (`home/dion/retroarch.nix`)
-- [ ] Make Cmd work as niri's Mod from arial over Lan Mouse
-  - niri 26.04 ignores binds from virtual keyboards; fixed by niri PR #4548, unreleased (maintainer aimed for Dec 2026 in discussion #4778)
-  - Once released: use `pkgs.unstable.niri` on explorer (`programs.niri.package`) unless 26.11 already has it, then test Cmd+T from arial
 - [ ] Import the signing key into work's GPG keyring; until then, commits made as work fail to sign
   - As dion (work can't read /home/dion): `gpg --export-secret-keys F2EDF21F8BED59D5 | sudo -u work gpg --import`
 - [ ] Watch for another MT7922 firmware hang now that ASPM is off (`hosts/explorer/default.nix`)
