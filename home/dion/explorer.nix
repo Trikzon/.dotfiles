@@ -85,7 +85,7 @@
         libxkbcommon
       ];
     })
-    proton-vpn
+    unstable.proton-vpn
     (python3.withPackages (ps: [
       ps.pypdf
       ps.openpyxl
