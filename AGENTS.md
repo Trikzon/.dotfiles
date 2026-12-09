@@ -59,6 +59,12 @@ versions (pnpm, Prisma, ...) and takes precedence on PATH inside the project.
 - `<project>/.envrc` (in the container, not in a worktree) is
   `use flake ~/dev-envs/<project>`. direnv searches parent directories, so it
   covers every present and future worktree after one `direnv allow`.
+- Exception: repos the owner controls commit `flake.nix`, `flake.lock`, and an
+  `.envrc` with `use flake` to the repo itself (e.g. ash-api).
+- Minecraft mods (Gradle + LWJGL): put the JDK matching the Gradle toolchain
+  in the shell so foojay doesn't download one, and set `LD_LIBRARY_PATH` to
+  the libraries from nixpkgs' `prismlauncher` wrapper (plus
+  `/run/opengl-driver/lib`) so `runClient` can load LWJGL's prebuilt natives.
 - Rejected: `path:.` (copies worktrees and `node_modules` into the store), a
   flake in `.bare` (needs `path:` or removing the `.git` file, and copies the
   whole git dir), `git add -N` plus `assume-unchanged` (fragile).
