@@ -9,6 +9,12 @@
 
   programs.fastfetch.enable = true;
 
+  # Unstable, like claude-code: stable's 1.x lags far behind upstream.
+  programs.opencode = {
+    enable = true;
+    package = pkgs.unstable.opencode;
+  };
+
   home.packages = with pkgs; [
     obsidian
     # Sets up the bare-clone-plus-worktrees layout described in AGENTS.md.
