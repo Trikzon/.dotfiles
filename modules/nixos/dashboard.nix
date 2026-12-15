@@ -13,6 +13,7 @@
     publicUrl = "http://explorer:4040";
     extraPackages = [
       pkgs.unstable.claude-code
+      pkgs.unstable.opencode
       pkgs.openssh
     ];
   };
