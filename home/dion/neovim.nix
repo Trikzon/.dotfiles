@@ -94,6 +94,7 @@
         # nixfmt matches `nix fmt`. ruff is already on PATH as the LSP's
         # fallback, so a project's own ruff takes precedence. prettier only runs
         # from a project's node_modules; elsewhere the language server formats.
+        # eslint_d fixes first, using the project's own eslint, then prettier formats.
         formatters_by_ft = {
           nix = [ "nixfmt" ];
           sh = [ "shfmt" ];
@@ -101,13 +102,36 @@
             "ruff_format"
             "ruff_organize_imports"
           ];
-          javascript = [ "prettier" ];
-          javascriptreact = [ "prettier" ];
-          typescript = [ "prettier" ];
-          typescriptreact = [ "prettier" ];
+          javascript = [
+            "eslint_d"
+            "prettier"
+          ];
+          javascriptreact = [
+            "eslint_d"
+            "prettier"
+          ];
+          typescript = [
+            "eslint_d"
+            "prettier"
+          ];
+          typescriptreact = [
+            "eslint_d"
+            "prettier"
+          ];
           css = [ "prettier" ];
           json = [ "prettier" ];
         };
+        # eslint_d fails without a config, which would also skip prettier.
+        formatters.eslint_d.condition.__raw = ''
+          function(_, ctx)
+            return vim.fs.find({
+              "eslint.config.js", "eslint.config.mjs", "eslint.config.cjs",
+              "eslint.config.ts", "eslint.config.mts", "eslint.config.cts",
+              ".eslintrc", ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.json",
+              ".eslintrc.yaml", ".eslintrc.yml",
+            }, { path = ctx.dirname, upward = true })[1] ~= nil
+          end
+        '';
         # Without a formatter above, saving formats through the language server.
         format_on_save = {
           timeout_ms = 500;
@@ -183,12 +207,13 @@
     plugins.web-devicons.enable = true;
 
     # On nvim's PATH only, not system-wide. ripgrep and fd are for Telescope,
-    # nixfmt and shfmt for conform.
+    # nixfmt, shfmt and eslint_d for conform.
     extraPackages = with pkgs; [
       ripgrep
       fd
       nixfmt
       shfmt
+      eslint_d
     ];
   };
 }
