@@ -7,7 +7,10 @@
     nix-direnv.enable = true;
   };
 
-  programs.gh.enable = true;
+  programs.gh = {
+    enable = true;
+    extensions = [ pkgs.unstable.gh-stack ];
+  };
 
   home.packages = [ pkgs.unstable.claude-code ];
 }
