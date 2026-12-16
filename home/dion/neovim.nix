@@ -124,6 +124,13 @@
         action.__raw = "function() require('conform').format({ lsp_format = 'fallback' }) end";
         options.desc = "Format buffer";
       }
+      # Replaces Vim's text-search `gd`, which doesn't follow imports.
+      {
+        mode = "n";
+        key = "gd";
+        action.__raw = "vim.lsp.buf.definition";
+        options.desc = "Go to definition";
+      }
       # Oil's suggested binding; replaces a rarely used motion.
       {
         mode = "n";
