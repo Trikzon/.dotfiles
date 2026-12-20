@@ -7,4 +7,7 @@
     qemu.swtpm.enable = true;
   };
   programs.virt-manager.enable = true;
+
+  # libvirtd's module puts cloud-hypervisor on virtchd's PATH even though only QEMU is used here.
+  nixpkgs.config.permittedInsecurePackages = [ "cloud-hypervisor-53.1" ];
 }
