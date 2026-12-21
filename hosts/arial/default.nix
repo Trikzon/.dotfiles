@@ -16,6 +16,8 @@
     ../../home/dion
     ../../home/dion/arial.nix
     ../../home/dion/orion.nix
+    # Until the display is repaired (TODO.md).
+    ../../home/dion/screencap
   ];
 
   # Same as on NixOS, but nix-darwin's default schedule is already weekly.

@@ -9,6 +9,10 @@
   - Read the release notes' incompatibilities, bump `nixos-26.05` and `release-26.05` in `flake.nix`
   - Also bump arial's `nixpkgs-26.05-darwin` and `nix-darwin-26.05`, and check whether odin builds on macOS again (if so, drop the unstable ols override in `home/dion/arial.nix`)
   - If 26.11 has FreeChaF and PokeMini, take RetroArch from stable instead of unstable (`home/dion/retroarch.nix`)
+- [ ] Repair arial's display (pink whites that change with the lid angle: the display cable is wearing in the hinge)
+  - On the M1 Air the hinge part of the cable seems to be part of the display assembly (A2337); reseating the connector didn't help
+  - Guides: Apple's https://support.apple.com/en-mt/100599, iFixit's https://www.ifixit.com/Guide/MacBook+Air+13-Inch+Late+2020+Screen+Replacement/142554
+  - Afterwards, remove `home/dion/screencap/` and its import in `hosts/arial/default.nix`
 - [ ] Import the signing key into work's GPG keyring; until then, commits made as work fail to sign
   - As dion (work can't read /home/dion): `gpg --export-secret-keys F2EDF21F8BED59D5 | sudo -u work gpg --import`
 - [ ] Watch for another MT7922 firmware hang now that ASPM is off (`hosts/explorer/default.nix`)
