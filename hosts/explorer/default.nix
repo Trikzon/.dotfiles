@@ -14,8 +14,10 @@
     ../../modules/nixos/network.nix
     ../../modules/nixos/nix-ld.nix
     ../../modules/nixos/nix.nix
+    ../../modules/nixos/romm.nix
     ../../modules/nixos/steam.nix
     ../../modules/nixos/syncthing.nix
+    ../../modules/nixos/tailscale.nix
     ../../users/dion.nix
     ../../users/work.nix
   ];
