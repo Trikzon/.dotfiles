@@ -53,6 +53,7 @@
     chromium
     dnsutils
     ffmpeg
+    nicotine-plus
     openssl
     pandoc
     poppler-utils

@@ -12,6 +12,7 @@
     ../../modules/shared/home-manager.nix
     ../../modules/nixos/libvirt.nix
     ../../modules/nixos/network.nix
+    ../../modules/nixos/nicotine.nix
     ../../modules/nixos/nix-ld.nix
     ../../modules/nixos/nix.nix
     ../../modules/nixos/romm.nix
