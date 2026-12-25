@@ -7,6 +7,8 @@
         consoleMode = "max";
         # /boot is only 500 MB, so cap the number of generations kept.
         configurationLimit = 5;
+        # Windows has its own ESP on another disk, so systemd-boot can't detect it.
+        windows."11".efiDeviceHandle = "HD1f65535a1";
       };
       efi.canTouchEfiVariables = true;
     };
