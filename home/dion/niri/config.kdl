@@ -59,6 +59,11 @@ window-rule {
     default-floating-position x=16 y=16 relative-to="bottom-right"
 }
 
+window-rule {
+    match app-id=r#"^(librewolf|firefox|zen)"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
 debug {
     honor-xdg-activation-with-invalid-serial
 }
