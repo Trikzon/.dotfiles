@@ -32,6 +32,7 @@
   home.packages = [
     pkgs.unstable.omniwm
     pkgs.dashboard
+    pkgs.pnpm
   ];
 
   # Runs the copy in Home Manager Apps, the one granted Accessibility. Restarts
