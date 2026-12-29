@@ -94,7 +94,10 @@
     # Removes casks and formulae that aren't listed here.
     onActivation.cleanup = "uninstall";
     # Updates itself; Homebrew leaves auto-updating casks alone.
-    casks = [ "orion" ];
+    casks = [
+      "orion"
+      "tailscale-app"
+    ];
     # From the App Store, not a cask: Touch ID unlock only works in the App Store build.
     masApps.Bitwarden = 1352778147;
     # brew bundle installs mas for masApps, but cleanup would remove it unless listed.
