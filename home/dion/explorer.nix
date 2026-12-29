@@ -35,7 +35,7 @@
       };
       devices = {
         Thor = {
-          id = "7255NBD-MNUGNGO-GERV4NE-NE26IRK-J26RUIS-HSU3J6X-YYIP545-3M4EAQO";
+          id = "L6KCSAC-ORA2CCJ-YVNRCKZ-3HIFJJQ-A6KH47J-ZDWMXIB-XNN2TUZ-NOVN4QP";
           addresses = [ "tcp://100.71.200.115:22000" ];
         };
         arial = {
@@ -45,12 +45,8 @@
       };
       # Real paths: ~/Documents is a symlink and Syncthing dislikes symlinked roots.
       folders = {
-        "/mnt/storage/Documents/Emulation/Configs" = {
-          id = "emulation-configs";
-          devices = [ "Thor" ];
-        };
-        "/mnt/storage/Documents/Emulation/Games" = {
-          id = "emulation-games";
+        "/mnt/storage/Applications/RetroArch" = {
+          id = "retroarch";
           devices = [ "Thor" ];
         };
         # The Obsidian vault.

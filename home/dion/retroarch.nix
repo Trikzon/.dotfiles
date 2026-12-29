@@ -10,7 +10,7 @@ let
   # PokeMini, and cores must link against the same glibc as RetroArch.
   inherit (pkgs.unstable.libretro) mkLibretroCore;
 
-  emulation = "${config.home.homeDirectory}/Documents/Emulation/Configs/RetroArch";
+  emulation = "${config.home.homeDirectory}/Applications/RetroArch";
 
   # Ardens, QUASI88 and WASM-4 aren't in nixpkgs.
   ardens = mkLibretroCore {
