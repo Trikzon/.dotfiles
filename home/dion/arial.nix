@@ -62,7 +62,17 @@
   services.syncthing = {
     enable = true;
     settings = {
-      devices.explorer.id = "4GRUAE2-DWMHSHV-UC6KFBH-CI3OFYV-2SRL6JC-2Y4M5DY-ZGKI2H6-NI2F3QY";
+      # Tailscale only, like explorer: no discovery, relays or NAT traversal.
+      options = {
+        globalAnnounceEnabled = false;
+        localAnnounceEnabled = false;
+        relaysEnabled = false;
+        natEnabled = false;
+      };
+      devices.explorer = {
+        id = "4GRUAE2-DWMHSHV-UC6KFBH-CI3OFYV-2SRL6JC-2Y4M5DY-ZGKI2H6-NI2F3QY";
+        addresses = [ "tcp://100.88.196.121:22000" ];
+      };
       folders."${config.home.homeDirectory}/Documents/Notes" = {
         id = "notes";
         devices = [ "explorer" ];
