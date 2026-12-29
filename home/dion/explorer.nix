@@ -25,8 +25,19 @@
   services.syncthing = {
     enable = true;
     settings = {
+      # Tailscale only: no discovery, relays or NAT traversal, so peers are
+      # reached solely at the addresses below.
+      options = {
+        globalAnnounceEnabled = false;
+        localAnnounceEnabled = false;
+        relaysEnabled = false;
+        natEnabled = false;
+      };
       devices = {
-        Thor.id = "7255NBD-MNUGNGO-GERV4NE-NE26IRK-J26RUIS-HSU3J6X-YYIP545-3M4EAQO";
+        Thor = {
+          id = "7255NBD-MNUGNGO-GERV4NE-NE26IRK-J26RUIS-HSU3J6X-YYIP545-3M4EAQO";
+          addresses = [ "tcp://100.71.200.115:22000" ];
+        };
         arial.id = "5D7QJVI-N5L2DCS-OKFDTVR-SCVXWXX-PA3VYDL-5ZWTUBE-3DXYUXJ-5ZLKAAX";
       };
       # Real paths: ~/Documents is a symlink and Syncthing dislikes symlinked roots.
