@@ -64,6 +64,9 @@ in
         HASHEOUS_API_ENABLED = "true";
         PLAYMATCH_API_ENABLED = "true";
         HLTB_API_ENABLED = "true";
+        # LaunchBox downloads its whole database; the scheduled task refreshes it daily.
+        LAUNCHBOX_API_ENABLED = "true";
+        ENABLE_SCHEDULED_UPDATE_LAUNCHBOX_METADATA = "true";
       };
     };
   };
