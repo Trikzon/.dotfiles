@@ -65,6 +65,14 @@
     ffmpeg
     google-cloud-sdk
     nicotine-plus
+    # Read the keys kept with the other BIOS files instead of ~/.switch.
+    (nsz.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace nsz/nut/Keys.py --replace-fail \
+          'joinpath(".switch", "prod.keys")' \
+          'joinpath("Applications/RetroArch/BIOS/switch/prod.keys")'
+      '';
+    }))
     openssl
     pandoc
     poppler-utils
