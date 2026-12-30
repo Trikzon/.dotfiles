@@ -5,11 +5,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798587244,
-        "narHash": "sha256-e6f3BudW9fDWZ+Pn+Fe1xwLgJcgScWpHeB4pmFbviQM=",
+        "lastModified": 1798592079,
+        "narHash": "sha256-mGPDqPkOYkp+hWfaZCqFOIsUE0yAl3nbK3ioRrxNbK8=",
         "ref": "main",
-        "rev": "1830ef711d2702215178fb961b0cddd22e0528b5",
-        "revCount": 1637,
+        "rev": "724438e6cdf64641fe4d133a9ea10fccbf37347a",
+        "revCount": 1641,
         "type": "git",
         "url": "ssh://git@github.com/Trikzon/dashboard"
       },
@@ -115,11 +115,11 @@
     },
     "nixpkgs-darwin": {
       "locked": {
-        "lastModified": 1798511335,
-        "narHash": "sha256-XphpjDpIxriBIL6r/s6jtjqRmSy1m/b3ePUfcecgjK4=",
+        "lastModified": 1798575600,
+        "narHash": "sha256-epR512O5x5CImC+0w/o4SBM4DtqbyDFUuUAmRd67LR4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "932ad98504cf9f3a99eb737068769f8639afcdfa",
+        "rev": "5ab92f54008bbcc7f2e3cf8a0d60d37cf54d2e6a",
         "type": "github"
       },
       "original": {
