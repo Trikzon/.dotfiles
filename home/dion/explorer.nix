@@ -63,6 +63,7 @@
     chromium
     dnsutils
     ffmpeg
+    google-cloud-sdk
     nicotine-plus
     openssl
     pandoc
