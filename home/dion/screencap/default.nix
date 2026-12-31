@@ -10,7 +10,7 @@ let
   values = [
     "0.72"
     "0.72"
-    "0.82"
+    "0.72"
   ];
   label = config.launchd.agents.screencap.config.Label;
 in
